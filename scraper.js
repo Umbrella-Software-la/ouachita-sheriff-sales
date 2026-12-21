@@ -5,7 +5,6 @@ const path = require('path');
 const BASE_URL = 'https://sheriffsaleonline.azurewebsites.net';
 const CLIENT = 'ouachita';
 const PROPERTY_TYPE_REAL_ESTATE = 6;
-const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 
 // Status tracking for the server to read
 const STATUS_FILE = path.join(__dirname, 'data', 'scrape-status.json');
@@ -84,6 +83,13 @@ async function geocode(address) {
   } catch (e) {
     return null;
   }
+}
+
+// Lakeshore Subdivision (Monroe, 71203). Matches the legal description
+// ("LAKESHORE SUBDIVISION", "LAKE SHORE EXT") or an address that names it.
+function isLakeshore(l) {
+  const text = `${l.legalDescription || ''} ${l.address || ''}`.toUpperCase();
+  return /LAKE\s?SHORE/.test(text);
 }
 
 function formatDate(isoDate) {
@@ -185,13 +191,34 @@ async function scrape() {
 
     const listings = Array.from(allListings.values());
 
+    // Step 2b: Pull each listing's detail record. The legal description is
+    // the reliable way to spot a Lakeshore Subdivision lot (the street
+    // address alone doesn't say), and it carries appraisal + ad dates.
+    for (let i = 0; i < listings.length; i++) {
+      const l = listings[i];
+      updateStatus({ phase: 'details', message: `Reading details ${i + 1} of ${listings.length}...`, progress: { current: i + 1, total: listings.length } });
+      try {
+        const [d] = await getSaleDetails(l.suitSheriffSaleId);
+        if (d) {
+          l.legalDescription = (d.legalDescription || '').replace(/\s+/g, ' ').trim();
+          l.appraisedAmount = d.appraisedAmount || d.appraisalAmount1 || null;
+          l.adDates = [d.adDate1, d.adDate2].filter(Boolean).map(formatDate);
+          if (d.startingBid != null && l.startingBid == null) l.startingBid = parseCurrency(d.startingBid);
+        }
+      } catch (err) {
+        console.log(`  Detail fetch failed for ${l.suitSheriffSaleId}: ${err.message}`);
+      }
+      l.lakeshore = isLakeshore(l);
+      await new Promise(r => setTimeout(r, 150));
+    }
+
     console.log(`\n========================================`);
     console.log(`Total unique listings: ${listings.length}`);
     console.log(`Sale dates: ${allSaleDates.join(', ')}`);
     console.log(`========================================\n`);
 
     // Step 3: Geocode addresses
-    if (listings.length > 0 && GOOGLE_API_KEY) {
+    if (listings.length > 0) {
       console.log('Geocoding addresses...\n');
 
       for (let i = 0; i < listings.length; i++) {
@@ -253,9 +280,10 @@ async function scrape() {
         detailUrl: l.detailUrl,
         lat: l.lat || null,
         lng: l.lng || null,
-        streetViewUrl: l.lat && l.lng
-          ? `https://maps.googleapis.com/maps/api/streetview?size=600x300&location=${l.lat},${l.lng}&key=${GOOGLE_API_KEY}`
-          : null
+        legalDescription: l.legalDescription || '',
+        appraisedAmount: l.appraisedAmount ? formatCurrency(l.appraisedAmount) : '',
+        adDates: l.adDates || [],
+        lakeshore: !!l.lakeshore
       }))
     };
 

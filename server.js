@@ -20,6 +20,7 @@ app.get('/api/config', (req, res) => {
 
 // Get listings
 app.get('/api/listings', (req, res) => {
+  refreshIfStale();
   const file = path.join(__dirname, 'data', 'listings.json');
   if (fs.existsSync(file)) {
     res.json(JSON.parse(fs.readFileSync(file, 'utf8')));
@@ -38,11 +39,23 @@ app.get('/api/scrape/status', (req, res) => {
   }
 });
 
-// Trigger scrape
-app.post('/api/scrape', (req, res) => {
-  if (scrapeProcess) {
-    return res.json({ status: 'already_running', message: 'A scrape is already in progress.' });
+// Render's free plan sleeps after 15 idle minutes and wakes with a fresh
+// disk holding only what's committed, so a scrape done in the browser is
+// lost. Refresh on our own whenever the data is older than this.
+const STALE_MS = 12 * 60 * 60 * 1000;
+
+function dataAgeMs() {
+  try {
+    const file = path.join(__dirname, 'data', 'listings.json');
+    const { scrapedAt } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Date.now() - new Date(scrapedAt).getTime();
+  } catch (e) {
+    return Infinity;
   }
+}
+
+function startScrape() {
+  if (scrapeProcess) return false;
 
   // Clear old status
   const statusFile = path.join(__dirname, 'data', 'scrape-status.json');
@@ -65,6 +78,20 @@ app.post('/api/scrape', (req, res) => {
     }
   });
 
+  return true;
+}
+
+function refreshIfStale() {
+  if (dataAgeMs() > STALE_MS && startScrape()) {
+    console.log('Data is stale, refreshing in the background.');
+  }
+}
+
+// Trigger scrape
+app.post('/api/scrape', (req, res) => {
+  if (!startScrape()) {
+    return res.json({ status: 'already_running', message: 'A scrape is already in progress.' });
+  }
   res.json({ status: 'started', message: 'Scrape started.' });
 });
 
@@ -72,6 +99,9 @@ app.post('/api/scrape', (req, res) => {
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+refreshIfStale();
+setInterval(refreshIfStale, 60 * 60 * 1000);
 
 app.listen(PORT, () => {
   console.log(`

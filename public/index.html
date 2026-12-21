@@ -56,10 +56,13 @@
       flex-direction: column;
       gap: 8px;
     }
-    #controls .row { display: flex; gap: 8px; }
+    #controls .row { display: flex; gap: 8px; min-width: 0; }
+    #controls .row > * { min-width: 0; }
+    #controls label.lake-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9a3412; font-weight: 600; cursor: pointer; }
     #controls select, #controls input {
-      flex: 1;
+      flex: 1 1 0;
       padding: 8px 10px;
+      text-overflow: ellipsis;
       border: 1px solid #d1d5db;
       border-radius: 6px;
       font-size: 13px;
@@ -68,6 +71,7 @@
     }
     #controls select:focus, #controls input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
     #refreshBtn {
+      flex: 0 0 auto;
       padding: 9px 16px;
       background: #2563eb;
       color: white;
@@ -185,7 +189,15 @@
     .equity-negative { background: #fee2e2; color: #991b1b; }
 
     /* Map */
-    #map { flex: 1; }
+    #map { flex: 1; min-width: 0; }
+    @media (max-width: 1100px) and (min-width: 769px) { #sidebar { width: 360px; } }
+
+    /* Lakeshore watch */
+    #lakeshore-alert { display: none; padding: 10px 16px; background: #fff7ed; border-bottom: 1px solid #fed7aa; color: #9a3412; font-size: 12px; line-height: 1.5; }
+    #lakeshore-alert strong { font-size: 13px; }
+    #lakeshore-alert a { color: #9a3412; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .listing.lakeshore { border-left-color: #ea580c; background: #fff7ed; }
+    .lake-badge { background: #ffedd5; color: #9a3412; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-left: 6px; }
 
     /* Info Window */
     .iw { max-width: 340px; font-family: system-ui, sans-serif; }
@@ -235,7 +247,7 @@
     /* Mobile */
     @media (max-width: 768px) {
       #app { flex-direction: column; }
-      #sidebar { width: 100%; height: 50vh; }
+      #sidebar { width: 100%; height: 55vh; }
       #map { height: 50vh; }
     }
   </style>
@@ -251,6 +263,7 @@
       <div id="controls">
         <div class="row">
           <input type="text" id="searchInput" placeholder="Search address, case, or party..." oninput="applyFilters()">
+          <button id="refreshBtn" onclick="refreshListings()">Refresh</button>
         </div>
         <div class="row">
           <select id="dateFilter" onchange="applyFilters()">
@@ -262,9 +275,12 @@
           <select id="statusFilter" onchange="applyFilters()">
             <option value="">All Statuses</option>
           </select>
-          <button id="refreshBtn" onclick="refreshListings()">Refresh</button>
+        </div>
+        <div class="row">
+          <label class="lake-toggle"><input type="checkbox" id="lakeOnly" onchange="applyFilters()"> Lakeshore only</label>
         </div>
       </div>
+      <div id="lakeshore-alert"></div>
       <div id="scrape-progress">
         <div id="scrape-message">Starting...</div>
         <div class="progress-bar"><div class="progress-fill" id="scrape-fill"></div></div>
@@ -288,7 +304,36 @@
       await loadConfig();
       await loadListings();
       loadGoogleMaps();
+      resumeIfScraping();
     };
+
+    async function resumeIfScraping() {
+      try {
+        const status = await (await fetch('/api/scrape/status')).json();
+        const recent = status.updatedAt && Date.now() - new Date(status.updatedAt).getTime() < 5 * 60 * 1000;
+        if (recent && !['done', 'error', 'idle'].includes(status.phase) && !scrapeInterval) {
+          const btn = document.getElementById('refreshBtn');
+          btn.disabled = true;
+          btn.textContent = 'Updating...';
+          document.getElementById('scrape-progress').style.display = 'block';
+          scrapeInterval = setInterval(pollScrapeStatus, 1500);
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function updateLakeshoreAlert() {
+      const el = document.getElementById('lakeshore-alert');
+      const lake = allListings.filter(l => l.lakeshore);
+      if (!lake.length) {
+        el.style.display = 'block';
+        el.innerHTML = '<strong>Lakeshore watch:</strong> no Lakeshore properties on the sale list right now.';
+        return;
+      }
+      el.style.display = 'block';
+      el.innerHTML = `<strong>Lakeshore watch: ${lake.length} up for sale</strong><br>` + lake.map(l =>
+        `${esc(l.address)} &middot; ${l.saleDate}${l.startingBid ? ' &middot; bid ' + l.startingBid : ''}${l.appraisedAmount ? ' &middot; appraised ' + l.appraisedAmount : ''}`
+      ).join('<br>') + `<br><a onclick="document.getElementById('lakeOnly').checked=true;applyFilters()">Show only these</a>`;
+    }
 
     async function loadConfig() {
       try {
@@ -330,6 +375,7 @@
         const data = await res.json();
         allListings = data.listings || [];
         updateFreshness(data.scrapedAt);
+        updateLakeshoreAlert();
         populateFilters(data);
         applyFilters();
       } catch (err) {
@@ -417,8 +463,9 @@
         if (dateVal && l.saleDate !== dateVal) return false;
         if (zipVal && extractZip(l.address) !== zipVal) return false;
         if (statusVal && l.status !== statusVal) return false;
+        if (document.getElementById('lakeOnly').checked && !l.lakeshore) return false;
         if (search) {
-          const haystack = [l.address, l.formattedAddress, l.suitNumber, l.plaintiff, l.defendant].join(' ').toLowerCase();
+          const haystack = [l.address, l.formattedAddress, l.suitNumber, l.plaintiff, l.defendant, l.legalDescription].join(' ').toLowerCase();
           if (!haystack.includes(search)) return false;
         }
         return true;
@@ -460,10 +507,10 @@
         const statusCls = 'status-' + (l.status || 'pending').toLowerCase().replace(/\s+/g, '-');
 
         return `
-        <div class="listing" data-index="${i}" onclick="selectListing(${i})">
+        <div class="listing${l.lakeshore ? ' lakeshore' : ''}" data-index="${i}" onclick="selectListing(${i})">
           <div class="listing-top">
             <div class="listing-address">${esc(l.formattedAddress || l.address)}</div>
-            <span class="listing-status ${statusCls}">${esc(l.status || 'Pending')}</span>
+            <span class="listing-status ${statusCls}">${esc(l.status || 'Pending')}</span>${l.lakeshore ? '<span class="lake-badge">Lakeshore</span>' : ''}
           </div>
           <div class="listing-meta">
             <span class="listing-date">${l.saleDate || ''}</span>
@@ -507,7 +554,7 @@
       filteredListings.forEach((listing, index) => {
         if (listing.lat && listing.lng) {
           const equity = computeEquity(listing);
-          const color = equity !== null && equity > 0 ? '#059669' : '#2563eb';
+          const color = listing.lakeshore ? '#ea580c' : (equity !== null && equity > 0 ? '#059669' : '#2563eb');
 
           const marker = new google.maps.Marker({
             position: { lat: listing.lat, lng: listing.lng },
@@ -519,8 +566,9 @@
               fillOpacity: 0.9,
               strokeColor: '#fff',
               strokeWeight: 2,
-              scale: 10
-            }
+              scale: listing.lakeshore ? 13 : 10
+            },
+            zIndex: listing.lakeshore ? 1000 : undefined
           });
 
           marker.addListener('click', () => {
@@ -550,7 +598,7 @@
 
       infoWindow.setContent(`
         <div class="iw">
-          ${listing.streetViewUrl ? `<img src="${listing.streetViewUrl}" alt="Street view" onerror="this.style.display='none'">` : ''}
+          ${listing.lat && listing.lng && API_KEY ? `<img src="https://maps.googleapis.com/maps/api/streetview?size=600x300&location=${listing.lat},${listing.lng}&key=${API_KEY}" alt="Street view" onerror="this.style.display='none'">` : ''}
           <h3>${esc(listing.formattedAddress || listing.address)}</h3>
           <div class="iw-grid">
             <span class="iw-label">Sale Date:</span><span class="iw-value" style="font-weight:600">${listing.saleDate || 'TBD'}</span>
@@ -558,8 +606,11 @@
             ${listing.startingBid ? `<span class="iw-label">Starting Bid:</span><span class="iw-value" style="color:#059669;font-weight:600">${listing.startingBid}</span>` : ''}
             ${listing.writAmount ? `<span class="iw-label">Writ Amount:</span><span class="iw-value" style="color:#dc2626;font-weight:600">${listing.writAmount}</span>` : ''}
             ${equityHtml}
+            ${listing.appraisedAmount ? `<span class="iw-label">Appraised:</span><span class="iw-value">${listing.appraisedAmount}</span>` : ''}
+            ${listing.adDates && listing.adDates.length ? `<span class="iw-label">Ads:</span><span class="iw-value">${listing.adDates.join(', ')}</span>` : ''}
             <span class="iw-label">Status:</span><span class="iw-value">${esc(listing.status || 'Pending')}</span>
           </div>
+          ${listing.lakeshore ? `<div class="iw-parties" style="color:#9a3412"><strong>Lakeshore.</strong> ${esc((listing.legalDescription || '').slice(0, 220))}</div>` : ''}
           ${listing.plaintiff ? `
             <div class="iw-parties">
               <strong>Plaintiff:</strong> ${esc(listing.plaintiff)}<br>

@@ -1,0 +1,44 @@
+name: Daily refresh + Lakeshore watch
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # 6-7 AM Central, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Scrape the sheriff sale list
+        run: node scraper.js
+      - name: Compare Lakeshore listings
+        id: diff
+        run: |
+          node scripts/lakeshore-diff.js > lakeshore-report.md
+          if [ -s lakeshore-report.md ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          cat lakeshore-report.md
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/listings.json data/geocode-cache.json data/lakeshore-watch.json data/scrape-status.json
+          git diff --cached --quiet || git commit -m "data: daily refresh $(date -u +%F)"
+          git push
+      - name: Open a Lakeshore alert issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY: ${{ vars.LAKESHORE_NOTIFY || 'jeremyhutson-web' }}
+        run: |
+          mentions=$(for u in ${NOTIFY//,/ }; do printf '@%s ' "$u"; done)
+          printf '\n%s\n' "$mentions" >> lakeshore-report.md
+          gh issue create --title "Lakeshore sheriff sale update $(date -u +%F)" --body-file lakeshore-report.md --assignee jeremyhutson-web
