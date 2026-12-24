@@ -328,5 +328,20 @@
     "lat": 32.53295502461,
     "lng": -92.041174589925,
     "formatted": "212 WALTON ST, MONROE, LA, 71203"
+  },
+  "3510 FORSYTHE AVE. MONROE, LA. 71201": {
+    "lat": 32.54420374986,
+    "lng": -92.093141229074,
+    "formatted": "3510 FORSYTHE AVE, MONROE, LA, 71201"
+  },
+  "1948 HARMON JOHNSON RD MONROE, LA 71202": {
+    "lat": 32.388003785047,
+    "lng": -92.056805144008,
+    "formatted": "1948 HARMON JOHNSON RD, MONROE, LA, 71202"
+  },
+  "3282 HIGHWAY 34, WEST MONROE, LA 71292": {
+    "lat": 32.40822068993,
+    "lng": -92.318569307003,
+    "formatted": "3282 HWY 34, WEST MONROE, LA, 71292"
   }
 }

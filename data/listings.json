@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-23T12:02:29.386Z",
+  "scrapedAt": "2026-12-24T12:02:36.400Z",
   "source": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledates/ouachita",
   "saleDates": [
     "01/06/2027",
@@ -12,7 +12,7 @@
     "02/24/2027",
     "03/10/2027"
   ],
-  "count": 40,
+  "count": 43,
   "listings": [
     {
       "suitNumber": "37-C-20263863",
@@ -159,30 +159,6 @@
       "lakeshore": false
     },
     {
-      "suitNumber": "37-C-20262465",
-      "suitSheriffSaleId": 165168,
-      "plaintiff": "UNITED STATE OF AMERICA ACTING THROUGH THE RURAL HOUSING SERVICE, UNITED STATES DEPARTMENT OF AGRICULTURE",
-      "defendant": "MISTY MICHELLE MCBROOM",
-      "address": "148 HILLCREST AVE. WEST MONROE, LA. 71291",
-      "formattedAddress": "148 HILLCREST AVE, WEST MONROE, LA, 71291",
-      "status": "PENDING",
-      "startingBid": "$5,098.00",
-      "startingBidRaw": 5098,
-      "writAmount": "$70,112.35",
-      "writAmountRaw": 70112.35,
-      "saleDate": "01/13/2027",
-      "detailUrl": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledetails/ouachita?suitSheriffSaleId=165168",
-      "lat": 32.524509081991,
-      "lng": -92.193722982165,
-      "legalDescription": "LOT 78, UNIT #2, WESTPARK SUBDIVISION, in the Southeast Quarter of Southeast Quarter of Section 19, and the Northeast Quarter of Northeast Quarter of Section 30, Township 18 North, Range 3 East, Ouachita Parish, Louisiana, as per plat in plat Book 11, Page 110, records of Ouachita Parish, Louisiana.",
-      "appraisedAmount": "",
-      "adDates": [
-        "12/17/2026",
-        "01/07/2027"
-      ],
-      "lakeshore": false
-    },
-    {
       "suitNumber": "37-C-20263160",
       "suitSheriffSaleId": 165263,
       "plaintiff": "UNITED STATES OF AMERICA ACTING THROUGH THE RURAL HOUSING SERVICE UNITED STATES DEPARTMENT OF AGRICULTURE",
@@ -199,6 +175,30 @@
       "lat": 32.489305031375,
       "lng": -92.179019629637,
       "legalDescription": "LOT 19, UNIT 1, OUTBACK ESTATES, IN SECTION 5, TOWNSHIP 17 NORTH, RANGE 3 EAST, OUACHITA PARISH, LOUISIANA, AS PER PLAT RECORDED IN PLAT BOOK 19, PAGE 58 OF THE RECORDS OF OUACHITA PARISH, LOUISIANA.",
+      "appraisedAmount": "",
+      "adDates": [
+        "12/17/2026",
+        "01/07/2027"
+      ],
+      "lakeshore": false
+    },
+    {
+      "suitNumber": "37-C-20262465",
+      "suitSheriffSaleId": 165168,
+      "plaintiff": "UNITED STATE OF AMERICA ACTING THROUGH THE RURAL HOUSING SERVICE, UNITED STATES DEPARTMENT OF AGRICULTURE",
+      "defendant": "MISTY MICHELLE MCBROOM",
+      "address": "148 HILLCREST AVE. WEST MONROE, LA. 71291",
+      "formattedAddress": "148 HILLCREST AVE, WEST MONROE, LA, 71291",
+      "status": "PENDING",
+      "startingBid": "$5,098.00",
+      "startingBidRaw": 5098,
+      "writAmount": "$70,112.35",
+      "writAmountRaw": 70112.35,
+      "saleDate": "01/13/2027",
+      "detailUrl": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledetails/ouachita?suitSheriffSaleId=165168",
+      "lat": 32.524509081991,
+      "lng": -92.193722982165,
+      "legalDescription": "LOT 78, UNIT #2, WESTPARK SUBDIVISION, in the Southeast Quarter of Southeast Quarter of Section 19, and the Northeast Quarter of Northeast Quarter of Section 30, Township 18 North, Range 3 East, Ouachita Parish, Louisiana, as per plat in plat Book 11, Page 110, records of Ouachita Parish, Louisiana.",
       "appraisedAmount": "",
       "adDates": [
         "12/17/2026",
@@ -513,7 +513,7 @@
       "legalDescription": "2013 SOUTHERN ENERGY 16 X 82 MOBILE HOME BEARING SERIAL NUMBER SOU008026AL",
       "appraisedAmount": "",
       "adDates": [
-        "01/17/2027"
+        "01/07/2027"
       ],
       "lakeshore": false
     },
@@ -558,6 +558,30 @@
       "lat": 32.511857295435,
       "lng": -92.199936667775,
       "legalDescription": "LOT TWENTY-FOUR (24) AND THE SOUTH ONE-HALF (S/2) OF LOT TWENTY-FIVE (25) OF CASA LINDA SUBDIVISION OF LOTS 8 AND 9 OF THE J. D. MCGEE SUBDIVISION, AS PER PLAT ON FILE IN PLAT BOOK 10, PAGE 156 OF THE RECORDS OF OUACHITA PARISH, LOUISIANA WHICH HAS THE ADDRESS OF 203 DEL REY ROAD, WEST MONROE, LA 71291",
+      "appraisedAmount": "",
+      "adDates": [
+        "12/31/2026",
+        "01/21/2027"
+      ],
+      "lakeshore": false
+    },
+    {
+      "suitNumber": "37-C-20262935",
+      "suitSheriffSaleId": 165193,
+      "plaintiff": "UMB BANK, NATIONAL ASSOCIATION NOT IN ITS INDIVIDUAL CAPACITY BUT SOLELY AS OWNER TRUSTEE FOR VERUS SECURITIZATION TRUST 2026-2",
+      "defendant": "THE OPENED SUCCESSION OF KENNETH DONALD PILGREEN (A/K/A KENNETH DON PILGREEN)",
+      "address": "3510 FORSYTHE AVE. MONROE, LA. 71201",
+      "formattedAddress": "3510 FORSYTHE AVE, MONROE, LA, 71201",
+      "status": "PENDING",
+      "startingBid": "",
+      "startingBidRaw": null,
+      "writAmount": "$734,426.63",
+      "writAmountRaw": 734426.63,
+      "saleDate": "01/27/2027",
+      "detailUrl": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledetails/ouachita?suitSheriffSaleId=165193",
+      "lat": 32.54420374986,
+      "lng": -92.093141229074,
+      "legalDescription": "TRACT 1: COMMENCING AT THE MEANDER CORNER OF THE NORTH BANK OF BAYOU DESIARD AND ON A LINE BETWEEN SECTION 46 AND 47 OF SAID TOWNSHIP AND RANGE, MEASURE IN A NORTHERLY DIRECTION ALONG SAID SECTION LINE A DISTANCE OF 250 FEET; THENCE AT AN ANGLE OF 83 DEGREES 47' TO THE LEFT A DISTANCE OF 75 FEET; THENCE AT AN ANGLE OF 90 DEGREES 45.5\" TO THE LEFT AT A DISTANCE OF 234.23 FEET; THENCE AT AN ANGLE TO THE LEFT OF 75 DEGREES 33\" A DISTANCE OF 100 FEET TO THE POINT OF BEGINNING. TRACT 2: THE SOUTHERLY ONE-HALF OF A STRIP OF GROUND SHOWN AS \"INGRESS AND EGRESS\" LYING EAST OF THE PROJECTION IN A NORTHERLY DIRECTION OF THE LINE DIVIDING TRACTS \"B\" AND \"C\" AS SHOWN ON PLAT OF SURVEY MADE BY V.A. HUBKA, C.E., DATED SEPTEMBER 23, 1958, ATTACHED HERETO AND MADE A PART HEREOF AND WHICH IS ALSO RECORDED IN CONVEYANCE BOOK 936, PAGE 525, RECORD OF OUACHITA PARISH, LA. WHICH HAS THE ADDRESS OF 3510 FORSYTHE AVENUE, MONROE, LA 71201.",
       "appraisedAmount": "",
       "adDates": [
         "12/31/2026",
@@ -630,6 +654,30 @@
       "lat": 32.537992760611,
       "lng": -92.210467599015,
       "legalDescription": "A Certain Lot or Parcel of Land Lying in Section 24, Township 18 North, Range 2 East, Ouachita Parish, Louisiana, Containing 0.38 Acres More or Less, More Particularly Described As Follows: Commence at the Northeast corner of Section 24, Township 18 North, Range 2 East, Ouachita Parish, Louisiana, and run S 00°12'01\" W along the East side of said Section 24 for a distance of 426.63 feet to a point lying in the center of Arkansas Road; thence run N 87°11'35\" W along the center of said road for a distance of 326.92 feet to POINT OF BEGINNING; thence from said Point Of Beginning run S 00°09'21\" W for a distance of 203.76 feet to a point on the North side of Unit 2, Green Springs Subdivision, as found recorded in the records of the Clerk Of Court, Ouachita Parish, Louisiana; thence run S 89°38'59\" W along the North side of said subdivision for a distance of 80.00 feet to an iron pin found marking a corner of Lot 51 of said subdivision; thence run N 00°09'21\" E along the East side of said Lot 51 for a distance of 38.62 feet to an iron pin found marking the Northeast corner of said Lot 51; thence continue N 00°09'21\" E for a distance of 169.55 feet to a point lying in the center of Arkansas Road; thence run S 87°11'35\" E along the center of said road for a distance of 80.08 feet to the POINT OF BEGINNING and being subject to the right-of-way of Arkansas Road and also being subject to the rights-of-way of all existing utilities, and all servitudes, easements and rights-of-way of record or of use affecting said property. Less And Except: One (1) certain tract or parcel of land together with all the improvements situated thereon, and all of the rights, ways, privileges, servitudes and advantages thereunto belonging or in anywise appertaining, situated in Section 24, Township 18 North, Range 2 East, Land District North of Red River, Ouachita Parish, Louisiana, identified as Parcel No. 8-10 as shown on Sheet No. 8 of the property map for State Project No. 324-02-09, Arkansas Road (West Monroe), (La 15 – Caldwell Road), Route LA 616, Ouachita Parish, Louisiana, prepared by Kenneth M. McKay and Lawrence L. Kyzar, Professional Land Surveyors, dated August 27, 1986, revised June 3, 1987, said map being on file in the office of the Department of Transportation and Development Office of Highways, in the City of Baton Rouge, Louisiana, which property is more particularly described as follows: Parcel No. 8-10: From the Southwest corner of the Vendor's property, which corner is marked by the presence of a 3/8 inch iron rod, proceed North 0° 09' 44\" East along the Vendor's Westerly property line, which Westerly property line when extended in a Northerly direction intersects the project centerline at approximate Highway Survey Station 133+46.36, 183.02 feet to the Northwest corner of the Vendor's property, which corner lies along the Southerly existing right of way line of La. 616 and which corner is the true point of beginning; thence proceed South 84° 18' 11\" East along the Vendor's Northerly property line and Southerly existing right of way line of La. 616, 52.54 feet to another point on the said property line thence proceed South 85° 09' 40\" East along the Vendor's Northerly property line and Southerly existing right of way line of La. 616, 27.79 feet to the Northeast corner of the Vendor's property, and corner; thence proceed South 0° 09' 44\" West along the Vendor's Easterly property line, which Easterly property line when extended in a Northerly direction would intersect the project centerline at approximate Highway Survey Station 134+26.44, 1.92 feet to another point on the said Easterly property line, and corner; thence proceed North 84° 18' 11\" West traversing the Vendor's property 27.89 feet to another point on the said property; thence proceed South 88° 49' 49\" West traversing the Vendor's property 52.24 feet to the Vendor's aforesaid Westerly property line, and corner; thence proceed North 0° 09' 44\" East along the Vendor's said Westerly property line 7.78 feet to the true point of beginning, and containing an area of approximately 0.007 of an acre, more or less and being subject to all servitudes, easements and rights- of-ways of record or of use affecting said property (\"Property\").",
+      "appraisedAmount": "",
+      "adDates": [
+        "01/07/2027",
+        "01/28/2027"
+      ],
+      "lakeshore": false
+    },
+    {
+      "suitNumber": "37-C-20263074",
+      "suitSheriffSaleId": 165211,
+      "plaintiff": "ROCKET MORTGAGE LLC",
+      "defendant": "CORDAVIDYUN LEVINGSTON",
+      "address": "1948 HARMON JOHNSON RD MONROE, LA 71202",
+      "formattedAddress": "1948 HARMON JOHNSON RD, MONROE, LA, 71202",
+      "status": "PENDING",
+      "startingBid": "",
+      "startingBidRaw": null,
+      "writAmount": "$57,491.09",
+      "writAmountRaw": 57491.09,
+      "saleDate": "02/03/2027",
+      "detailUrl": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledetails/ouachita?suitSheriffSaleId=165211",
+      "lat": 32.388003785047,
+      "lng": -92.056805144008,
+      "legalDescription": "The property described in the Act of Mortgage is described as follows: A certain tract or parcel of land situated in the northeast ¼ of the southeast ¼ and the southeast ¼ of the northeast ¼ of Section 9, Township 16 North, Range 4 East Land District North of Red River, Ouachita Parish, Louisiana, and being more particularly described as follows: Commence at a found 5/8” rebar marking the southeast corner of Section 9, Township 16 North, Range 4 East, Land District North of Red River, Ouachita Parish, Louisiana, and proceed north 00 degrees 16 minutes 00 seconds east along the east line of said Section 9, a distance of 2,506.71 feet to a set 5/8” rebar and the point of beginning; thence proceed north 89 degrees 28 minutes 00 seconds west, a distance of 703.75 feet to a point in the centerline of an existing ditch as of August 2014; thence proceed north 77 degrees 26 minutes 00 seconds east along the centerline of a ditch, a distance of 7.04 feet to a set 5/8” rebar; thence proceed north 69 degrees 25 minutes 53 seconds east along the centerline of a ditch, a distance of 347.56 feet to a set 5/8” rebar; thence proceed north 37 degrees 53 minutes 58 seconds along the centerline of a ditch a distance of 93.60 feet to a set 5/8” rebar; thence proceed north 44 degrees 07 minutes 09 seconds east along the centerline of a ditch, a distance of 39.57 feet to a 5/8” rebar set on the south right of way line of Harmon Johnson Road; thence proceed south 70 degrees 46 minutes 06 seconds east along the south right of way line of Harmon Johnson Road, a distance of 177.65 feet to a set 5/8” rebar; thence proceed south 04 minutes 57 seconds west a distance of 111.61 feet to a set 5/8” rebar; thence proceed south 69 degrees 25 minutes 25 seconds east, a distance of 136.59 feet to a 5/8” rebar set on the east line of said Section 9; thence proceed south 00 degrees 16 minutes 00 seconds west along the east line of said Section 9, a distance of 14.70 feet to the point of beginning; containing 1.695 area, more or less and being subject to all rights of way, easements and servitudes of record or of use.",
       "appraisedAmount": "",
       "adDates": [
         "01/07/2027",
@@ -775,6 +823,30 @@
       "lng": -92.313056284737,
       "legalDescription": "LOT 14, UNIT 1 OF LAGUNA VILLAS SUBDIVISION, SITUATED IN SECTION 24, T18N, R1E, LAND DISTRICT NORTH OF RED RIVER, OUACHITA PARISH, LOUISIANA, AS PER REVISED PLAT FILED IN PLAT BOOK 22, PAGE 132, RECORDS OF OUACHITA PARISH, LA TOGETHER WITH ALL BUILDINGS AND IMPROVEMENTS SITUATED THEREON.",
       "appraisedAmount": "",
+      "adDates": [
+        "01/14/2027",
+        "02/04/2027"
+      ],
+      "lakeshore": false
+    },
+    {
+      "suitNumber": "37-C-20251780",
+      "suitSheriffSaleId": 164885,
+      "plaintiff": "FEDERAL HOME LOAN MORTGAGE CORPORATION (SUB PARTY PLTF: U.S. BANK TRUST NATIONAL ASSOCIATION, NOT IN ITS INDIVIDUAL CAPACITY BUT SOLELY AS OWNER TRUSTEE FOR RCF 2 ACQUISTION TRUST)",
+      "defendant": "RAYMOND EDWARD HARRISON JR., RAYMOND E HARRISON JR., RAYMOND HARRISON JR.,JAMIE ELIZABETH HARRISON AKA, JAMIE E HARRISON, JAMIE HARRISON",
+      "address": "3282 HIGHWAY 34, WEST MONROE, LA 71292",
+      "formattedAddress": "3282 HWY 34, WEST MONROE, LA, 71292",
+      "status": "PENDING",
+      "startingBid": "$77,666.67",
+      "startingBidRaw": 77666.67,
+      "writAmount": "$97,212.99",
+      "writAmountRaw": 97212.99,
+      "saleDate": "02/10/2027",
+      "detailUrl": "https://sheriffsaleonline.azurewebsites.net/sheriffsaledetails/ouachita?suitSheriffSaleId=164885",
+      "lat": 32.40822068993,
+      "lng": -92.318569307003,
+      "legalDescription": "THE PROPERTY DESCRIBED IN TH ACT OF MORTGAGE IS DESCRIBED AS FOLLOWS: A TRACT OF LAND LOCATED IN THE WEST HALF OF THE SOUTHEAST QUARTER (W/2 OF SE/4) OF SECTION 36, TOWNSHIP 18 NORTH, RANGE 1 EAST, OUACHITA PARISH, LOUISIANA: STARTING AT THE SOUTHEAST CORNER OF SECTION 36, TOWNSHIP 18 NORTH, RANGE 1 EAST; THENCE SOUTH 89 DEGREES 41 MINUTES 11 SECONDS WEST A DISTANCE OF 1,839.00 FEET; THENCE NORTH 00 DEGREES 16 MINUTES 58 SECONDS WEST, A DISTANCE OF 82.18 FEET TOTHE POINT OF BEGINNING; THENCE NORTH 00 DEGREES 16 MINUTES 58 SECONDS WEST A DISTANCE OF 435.60 FEET; THENCE SOUTH 89 DEGREES 41 MINUTES 11 SECONDS WEST A DISTANCE OF 100.00; THENCE SOUTH 00 DEGREES 16 MINUTES 58 SECONDS EAST A DISTANCE OF 435.60 FEET; THENCE NORTH 89 DEGREES 41 MINUTES 11 SECONDS EAST A DISTANCE OF 100.00 FEET TO THE POINT OF BEGINNING, CONTAINING ONE (1) ACRES, MORE OR LESS.",
+      "appraisedAmount": "$116,500.00",
       "adDates": [
         "01/14/2027",
         "02/04/2027"
