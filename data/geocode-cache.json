@@ -343,5 +343,15 @@
     "lat": 32.40822068993,
     "lng": -92.318569307003,
     "formatted": "3282 HWY 34, WEST MONROE, LA, 71292"
+  },
+  "2009 SPENCER AVE. MONROE, LA. 71201": {
+    "lat": 32.537933246906,
+    "lng": -92.1130077473,
+    "formatted": "2009 SPENCER AVE, MONROE, LA, 71201"
+  },
+  "889 HICKS ST, WEST MONROE, LA 71291": {
+    "lat": 32.524579976117,
+    "lng": -92.167645873638,
+    "formatted": "889 HICKS ST, WEST MONROE, LA, 71291"
   }
 }
